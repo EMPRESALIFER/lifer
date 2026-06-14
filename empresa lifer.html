@@ -1,0 +1,229 @@
+<!DOCTYPE index.html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empresa Moda LiFer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Arial,Helvetica,sans-serif;background-color:#f4f4f4;color:#333;}
+
+/* NAV */
+header{background-color:#1a4e8a;color:white;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.2);}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+header h1{font-size:22px;font-weight:700;letter-spacing:0.5px;}
+nav ul{list-style:none;display:flex;gap:4px;}
+nav ul li a{text-decoration:none;color:rgba(255,255,255,0.85);font-weight:600;font-size:14px;padding:8px 14px;border-radius:6px;transition:background 0.2s,color 0.2s;}
+nav ul li a:hover,nav ul li a.active{background:rgba(255,255,255,0.18);color:white;}
+
+/* SECTIONS */
+.page-section{display:none;}
+.page-section.active{display:block;}
+
+/* ── INICIO ── */
+#inicio{background:#f4f4f4;}
+.hero{background:linear-gradient(135deg,#1a4e8a 0%,#225ca8 60%,#3b73b9 100%);color:white;padding:70px 24px;text-align:center;}
+.hero h2{font-size:36px;margin-bottom:14px;}
+.hero p{font-size:18px;opacity:0.9;max-width:600px;margin:0 auto;}
+.services-grid{max-width:1000px;margin:50px auto;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.service-card{background:white;border-radius:10px;padding:28px 24px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-top:4px solid #2980b9;}
+.service-card h3{color:#1a4e8a;font-size:16px;margin-bottom:10px;}
+.service-card p{font-size:15px;line-height:1.6;color:#555;}
+.about-band{background:#1a4e8a;color:white;padding:40px 24px;text-align:center;margin-top:20px;}
+.about-band p{max-width:700px;margin:12px auto 0;font-size:16px;line-height:1.7;opacity:0.9;}
+.about-band h2{font-size:22px;}
+
+/* ── MISIÓN ── */
+#mision{background:#e6f0fa;padding-bottom:40px;}
+#mision .page-hero{background:#1a4e8a;color:white;padding:40px 24px;text-align:center;}
+#mision .page-hero h2{font-size:28px;}
+#mision .page-hero p{font-size:15px;opacity:0.85;margin-top:6px;font-style:italic;}
+.mission-content{max-width:820px;margin:0 auto;padding:30px 24px;}
+.logo-wrap{text-align:center;padding:24px 0 0;}
+.logo-wrap img{border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+.slogan{text-align:center;color:#3b73b9;font-style:italic;font-size:17px;margin:12px 0 30px;}
+.section-card{background:white;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.1);padding:24px;margin-bottom:24px;}
+.section-card h3{color:#225ca8;border-left:6px solid #3c7dc0;padding-left:12px;font-size:17px;margin-bottom:14px;}
+.section-card p{font-size:16px;line-height:1.6;}
+.section-card ul{padding-left:20px;}
+.section-card ul li{margin-bottom:10px;font-size:15px;line-height:1.6;}
+.section-card ul li strong{color:#1a4e8a;}
+.mision-hr{border:none;height:2px;background:#cfe2f3;margin:24px auto;max-width:700px;}
+
+/* ── CATÁLOGO ── */
+#catalogo{background:#f4f4f4;padding-bottom:40px;}
+#catalogo .page-hero{background:#2980b9;color:white;padding:40px 24px;text-align:center;}
+#catalogo .page-hero h2{font-size:28px;}
+#catalogo .page-hero p{font-size:15px;opacity:0.9;margin-top:6px;}
+.catalog-inner{max-width:1100px;margin:0 auto;padding:30px 24px;}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;}
+.product-card{background:white;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.09);overflow:hidden;display:flex;flex-direction:column;transition:transform 0.18s,box-shadow 0.18s;}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 6px 18px rgba(0,0,0,0.13);}
+.product-card img{width:100%;height:200px;object-fit:cover;}
+.product-info{padding:16px;flex:1;display:flex;flex-direction:column;gap:6px;}
+.product-info h3{font-size:15px;color:#1a4e8a;margin:0;}
+.product-info p{font-size:13px;color:#555;line-height:1.5;flex:1;}
+.product-price{font-size:17px;font-weight:700;color:#2980b9;margin-top:6px;}
+
+/* FOOTER */
+footer{background-color:#2c3e50;color:white;text-align:center;padding:20px;margin-top:0;}
+footer p{font-size:14px;line-height:1.8;opacity:0.9;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <h1>Moda LiFer</h1>
+    <nav>
+      <ul>
+        <li><a href="#" class="active" onclick="showSection('inicio',this)">Inicio</a></li>
+        <li><a href="#" onclick="showSection('mision',this)">Misión</a></li>
+        <li><a href="#" onclick="showSection('catalogo',this)">Catálogo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ══ INICIO ══ -->
+<section id="inicio" class="page-section active">
+  <div class="hero">
+    <h2>Empresa Moda LiFer</h2>
+    <p>Lujo consciente para tus momentos inolvidables. Alquila diseño, viste futuro.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>Alquiler de Gala</h3>
+      <p>Vestidos para eventos, graduaciones y bodas. Luce espectacular sin comprometer tu presupuesto.</p>
+    </div>
+    <div class="service-card">
+      <h3>Personal Shopper Digital</h3>
+      <p>Asesoría de imagen personalizada vía videollamada. Tu estilo, a tu medida.</p>
+    </div>
+    <div class="service-card">
+      <h3>Servicio de Upcycling</h3>
+      <p>Transformamos tus prendas antiguas en piezas modernas. Moda circular con propósito.</p>
+    </div>
+  </div>
+
+  <div class="about-band">
+    <h2>Acerca de Nosotros</h2>
+    <p>En Moda LiFer creemos que el estilo no debe costar el planeta. Somos una comunidad que promueve la moda circular y el diseño local.</p>
+  </div>
+</section>
+
+<!-- ══ MISIÓN ══ -->
+<section id="mision" class="page-section">
+  <div class="page-hero">
+    <h2>Nuestra Empresa</h2>
+    <p>Donde el estilo cobra vida S.A. de C.V.</p>
+  </div>
+
+  <div class="mission-content">
+    <div class="logo-wrap">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.CSxLlua7uCUJsLROU0YXOgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" height="100" width="100" alt="Logo Moda LiFer">
+    </div>
+    <p class="slogan">"Comodidad con estilo."</p>
+
+    <hr class="mision-hr">
+
+    <div class="section-card">
+      <h3>Misión</h3>
+      <p>Ofrecer a nuestros clientes una amplia variedad de productos escolares, de oficina y material didáctico con calidad, accesibilidad y atención personalizada, fomentando el aprendizaje y la creatividad en cada etapa de la vida.</p>
+    </div>
+
+    <div class="section-card">
+      <h3>Visión</h3>
+      <p>Brindar a nuestros clientes prendas de vestir de alta calidad, modernas y accesibles, que reflejen su estilo y personalidad, promoviendo al mismo tiempo prácticas responsables con el medio ambiente y un excelente servicio al cliente.</p>
+    </div>
+
+    <div class="section-card">
+      <h3>Valores</h3>
+      <ul>
+        <li><strong>Responsabilidad:</strong> Cumplimos con nuestros compromisos, garantizando procesos éticos en la producción y respetando al medio ambiente y a nuestros clientes.</li>
+        <li><strong>Honestidad:</strong> Actuamos con transparencia en nuestros precios, materiales y procesos, generando confianza en cada compra.</li>
+        <li><strong>Calidad:</strong> Ofrecemos prendas duraderas, cómodas y bien confeccionadas, cuidando cada detalle en diseño y fabricación.</li>
+        <li><strong>Creatividad:</strong> Diseñamos ropa innovadora que sigue tendencias y permite a cada persona expresar su estilo único.</li>
+        <li><strong>Cercanía:</strong> Brindamos una atención amable y personalizada, creando una relación cercana y de confianza con nuestros clientes.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CATÁLOGO ══ -->
+<section id="catalogo" class="page-section">
+  <div class="page-hero">
+    <h2>Catálogo de Productos</h2>
+    <p>Descubre prendas modernas y cómodas para expresar tu estilo en cualquier ocasión.</p>
+  </div>
+
+  <div class="catalog-inner">
+    <div class="product-grid">
+
+      <div class="product-card">
+        <img src="https://i.pinimg.com/736x/e5/7c/ba/e57cba49668ba521d499a029b39c31a7.jpg" alt="Playera casual">
+        <div class="product-info">
+          <h3>Playera casual</h3>
+          <p>Playera de algodón, cómoda y fresca para uso diario.</p>
+          <span class="product-price">$120.00 MXN</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://th.bing.com/th/id/OIP.TqJj4ie5Kufkz771e7qLSQHaLG?w=204&h=306&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Jeans clásicos">
+        <div class="product-info">
+          <h3>Jeans clásicos</h3>
+          <p>Pantalón de mezclilla resistente con corte moderno.</p>
+          <span class="product-price">$350.00 MXN</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://th.bing.com/th/id/OIP.H7k6WP3z16eVWKfGiqNZBQHaLH?w=204&h=306&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Vestido elegante">
+        <div class="product-info">
+          <h3>Vestido elegante</h3>
+          <p>Vestido ideal para eventos formales y ocasiones especiales.</p>
+          <span class="product-price">$500.00 MXN</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://th.bing.com/th/id/OIP.v5gRMEHICkTRmrmfv41BCwHaH7?w=208&h=223&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Chaqueta ligera">
+        <div class="product-info">
+          <h3>Chaqueta ligera</h3>
+          <p>Chaqueta moderna perfecta para clima fresco.</p>
+          <span class="product-price">$420.00 MXN</span>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://item-shopping.c.yimg.jp/i/n/phants_hm4402-a_19_d_20250108214505" alt="Tenis urbanos">
+        <div class="product-info">
+          <h3>Tenis urbanos</h3>
+          <p>Calzado cómodo y versátil para uso diario.</p>
+          <span class="product-price">$600.00 MXN</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Contacto: info@empresamolifer.com | Tel: 559-758-4649</p>
+  <p>© 2025 Empresa Moda LiFer — Todos los derechos reservados.</p>
+  <p style="opacity:0.6;font-size:12px;margin-top:4px;">Sanchez Nava Maria Fernanda · Tranquilino Perez Lizbeth</p>
+</footer>
+
+<script>
+function showSection(id, el) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
